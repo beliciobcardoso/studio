@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "dashboard-chart-1",
+      "description": "A line chart showing user growth",
+      "imageUrl": "https://images.unsplash.com/photo-1737301214226-3f959016436f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2hhcnQlMjBhbmFseXRpY3N8ZW58MHx8fHwxNzY0NDU3MjQwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chart analytics"
+    },
+    {
+      "id": "dashboard-chart-2",
+      "description": "A bar chart showing monthly active users",
+      "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxncmFwaCUyMGRhdGF8ZW58MHx8fHwxNzY0NDE3NjU3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "graph data"
+    },
+    {
+      "id": "dashboard-stat-1",
+      "description": "A card showing total users",
+      "imageUrl": "https://images.unsplash.com/photo-1760040795356-e77cf3c7aa62?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx1c2VycyUyMHBlb3BsZXxlbnwwfHx8fDE3NjQ0NTcyNDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "users people"
+    },
+    {
+      "id": "dashboard-stat-2",
+      "description": "A card showing revenue",
+      "imageUrl": "https://images.unsplash.com/photo-1695326464742-e2b49e68a8c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxyZXZlbnVlJTIwbW9uZXl8ZW58MHx8fHwxNzY0NDU3MjM5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "revenue money"
+    }
+  ]
 }
