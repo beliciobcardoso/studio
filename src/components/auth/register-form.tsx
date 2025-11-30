@@ -52,6 +52,7 @@ export function RegisterForm() {
 
       router.push("/verify-email");
     } catch (error: any) {
+      console.log(error);
       let description = "Ocorreu um erro inesperado. Por favor, tente novamente.";
       if (error.code === 'auth/email-already-in-use') {
         description = "Este e-mail já está cadastrado. Por favor, faça login ou use um e-mail diferente.";
