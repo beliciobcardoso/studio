@@ -19,8 +19,8 @@ export default function LoginPage() {
         <div className="flex justify-center mb-4">
           <AuthFlowLogo className="h-10 w-10 text-primary"/>
         </div>
-        <CardTitle>Welcome back</CardTitle>
-        <CardDescription>Sign in to continue to AuthFlow</CardDescription>
+        <CardTitle>Bem-vindo de volta</CardTitle>
+        <CardDescription>Faça login para continuar no AuthFlow</CardDescription>
       </CardHeader>
       <CardContent>
         <LoginForm />
@@ -32,16 +32,16 @@ export default function LoginPage() {
           <Link href="/forgot-password"
             className="text-primary hover:underline"
           >
-            Forgot your password?
+            Esqueceu sua senha?
           </Link>
         </div>
         <div className="text-sm text-muted-foreground">
-          Don&apos;t have an account?{" "}
+          Não tem uma conta?{" "}
           <Link
             href="/register"
             className="text-primary hover:underline"
           >
-            Sign up
+            Cadastre-se
           </Link>
         </div>
       </CardFooter>

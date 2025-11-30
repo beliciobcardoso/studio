@@ -18,9 +18,9 @@ export default function ForgotPasswordPage() {
         <div className="flex justify-center mb-4">
           <AuthFlowLogo className="h-10 w-10 text-primary" />
         </div>
-        <CardTitle>Forgot Password</CardTitle>
+        <CardTitle>Esqueceu a senha</CardTitle>
         <CardDescription>
-          Enter your email and we&apos;ll send you a link to reset your password.
+          Digite seu e-mail e enviaremos um link para redefinir sua senha.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -32,7 +32,7 @@ export default function ForgotPasswordPage() {
           className="flex items-center text-sm text-muted-foreground hover:text-primary"
         >
           <ChevronLeft className="mr-1 h-4 w-4" />
-          Back to login
+          Voltar para o login
         </Link>
       </CardFooter>
     </Card>

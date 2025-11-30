@@ -22,8 +22,8 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
 const formSchema = z.object({
-  email: z.string().email({ message: "Please enter a valid email." }),
-  password: z.string().min(6, { message: "Password must be at least 6 characters." }),
+  email: z.string().email({ message: "Por favor, insira um e-mail válido." }),
+  password: z.string().min(6, { message: "A senha deve ter pelo menos 6 caracteres." }),
 });
 
 export function RegisterForm() {
@@ -46,19 +46,19 @@ export function RegisterForm() {
       await sendEmailVerification(userCredential.user);
       
       toast({
-        title: "Registration successful!",
-        description: "A verification email has been sent. Please check your inbox.",
+        title: "Cadastro realizado com sucesso!",
+        description: "Um e-mail de verificação foi enviado. Por favor, verifique sua caixa de entrada.",
       });
 
       router.push("/verify-email");
     } catch (error: any) {
-      let description = "An unexpected error occurred. Please try again.";
+      let description = "Ocorreu um erro inesperado. Por favor, tente novamente.";
       if (error.code === 'auth/email-already-in-use') {
-        description = "This email is already registered. Please login or use a different email.";
+        description = "Este e-mail já está cadastrado. Por favor, faça login ou use um e-mail diferente.";
       }
       toast({
         variant: "destructive",
-        title: "Registration Failed",
+        title: "Falha no cadastro",
         description,
       });
     } finally {
@@ -76,7 +76,7 @@ export function RegisterForm() {
             <FormItem>
               <FormLabel>Email</FormLabel>
               <FormControl>
-                <Input placeholder="name@example.com" {...field} />
+                <Input placeholder="nome@exemplo.com" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -87,7 +87,7 @@ export function RegisterForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>Senha</FormLabel>
               <FormControl>
                 <Input type="password" placeholder="••••••••" {...field} />
               </FormControl>
@@ -97,7 +97,7 @@ export function RegisterForm() {
         />
         <Button type="submit" className="w-full" disabled={isLoading}>
           {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-          Create account
+          Criar conta
         </Button>
       </form>
     </Form>

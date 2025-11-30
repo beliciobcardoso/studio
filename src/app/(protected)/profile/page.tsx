@@ -30,12 +30,12 @@ import { Separator } from "@/components/ui/separator";
 
 const passwordFormSchema = z
   .object({
-    currentPassword: z.string().min(1, { message: "Current password is required." }),
-    newPassword: z.string().min(6, "New password must be at least 6 characters."),
+    currentPassword: z.string().min(1, { message: "A senha atual é obrigatória." }),
+    newPassword: z.string().min(6, "A nova senha deve ter pelo menos 6 caracteres."),
     confirmPassword: z.string(),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
-    message: "Passwords don't match.",
+    message: "As senhas não correspondem.",
     path: ["confirmPassword"],
   });
 
@@ -67,18 +67,18 @@ export default function ProfilePage() {
       await updatePassword(user, values.newPassword);
 
       toast({
-        title: "Success",
-        description: "Your password has been updated successfully.",
+        title: "Sucesso",
+        description: "Sua senha foi atualizada com sucesso.",
       });
       form.reset();
     } catch (error: any) {
-      let description = "An error occurred. Please try again.";
+      let description = "Ocorreu um erro. Por favor, tente novamente.";
       if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
-        description = "The current password you entered is incorrect.";
+        description = "A senha atual que você digitou está incorreta.";
       }
       toast({
         variant: "destructive",
-        title: "Password Update Failed",
+        title: "Falha na atualização da senha",
         description,
       });
     } finally {
@@ -89,26 +89,26 @@ export default function ProfilePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight md:text-3xl">Profile</h1>
-        <p className="text-muted-foreground">Manage your account settings.</p>
+        <h1 className="text-2xl font-bold tracking-tight md:text-3xl">Perfil</h1>
+        <p className="text-muted-foreground">Gerencie as configurações da sua conta.</p>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>User Information</CardTitle>
+          <CardTitle>Informações do Usuário</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2 text-sm">
           <div className="flex justify-between">
-            <span className="font-medium text-muted-foreground">Display Name:</span>
-            <span>{user?.displayName ?? "Not set"}</span>
+            <span className="font-medium text-muted-foreground">Nome de Exibição:</span>
+            <span>{user?.displayName ?? "Não definido"}</span>
           </div>
           <div className="flex justify-between">
             <span className="font-medium text-muted-foreground">Email:</span>
             <span>{user?.email}</span>
           </div>
            <div className="flex justify-between">
-            <span className="font-medium text-muted-foreground">Email Verified:</span>
-            <span>{user?.emailVerified ? "Yes" : "No"}</span>
+            <span className="font-medium text-muted-foreground">Email Verificado:</span>
+            <span>{user?.emailVerified ? "Sim" : "Não"}</span>
           </div>
         </CardContent>
       </Card>
@@ -116,9 +116,9 @@ export default function ProfilePage() {
       {isEmailProvider && (
         <Card>
           <CardHeader>
-            <CardTitle>Change Password</CardTitle>
+            <CardTitle>Alterar Senha</CardTitle>
             <CardDescription>
-              Enter your current password and a new password below.
+              Digite sua senha atual e uma nova senha abaixo.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -129,7 +129,7 @@ export default function ProfilePage() {
                   name="currentPassword"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Current Password</FormLabel>
+                      <FormLabel>Senha Atual</FormLabel>
                       <FormControl>
                         <Input type="password" {...field} />
                       </FormControl>
@@ -142,7 +142,7 @@ export default function ProfilePage() {
                   name="newPassword"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>New Password</FormLabel>
+                      <FormLabel>Nova Senha</FormLabel>
                       <FormControl>
                         <Input type="password" {...field} />
                       </FormControl>
@@ -155,7 +155,7 @@ export default function ProfilePage() {
                   name="confirmPassword"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Confirm New Password</FormLabel>
+                      <FormLabel>Confirmar Nova Senha</FormLabel>
                       <FormControl>
                         <Input type="password" {...field} />
                       </FormControl>
@@ -165,7 +165,7 @@ export default function ProfilePage() {
                 />
                 <Button type="submit" disabled={isLoading}>
                   {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  Change Password
+                  Alterar Senha
                 </Button>
               </form>
             </Form>

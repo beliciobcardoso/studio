@@ -27,8 +27,8 @@ export default function VerifyEmailPage() {
     if (!user) {
       toast({
         variant: "destructive",
-        title: "Not Logged In",
-        description: "You need to be logged in to resend a verification email.",
+        title: "Não autenticado",
+        description: "Você precisa estar logado para reenviar um e-mail de verificação.",
       });
       router.push("/login");
       return;
@@ -38,14 +38,14 @@ export default function VerifyEmailPage() {
     try {
       await sendEmailVerification(user);
       toast({
-        title: "Email Sent",
-        description: "A new verification email has been sent to your address.",
+        title: "E-mail enviado",
+        description: "Um novo e-mail de verificação foi enviado para o seu endereço.",
       });
     } catch (error: any) {
       toast({
         variant: "destructive",
-        title: "Error",
-        description: "Failed to send verification email. Please try again later.",
+        title: "Erro",
+        description: "Falha ao enviar e-mail de verificação. Por favor, tente novamente mais tarde.",
       });
     } finally {
       setIsSending(false);
@@ -59,22 +59,22 @@ export default function VerifyEmailPage() {
         <div className="flex justify-center mb-4">
           <MailCheck className="h-12 w-12 text-primary" />
         </div>
-        <CardTitle>Verify Your Email</CardTitle>
+        <CardTitle>Verifique seu e-mail</CardTitle>
         <CardDescription>
-          A verification link has been sent to your email address. Please check your inbox (and spam folder) to continue.
+          Um link de verificação foi enviado para o seu endereço de e-mail. Por favor, verifique sua caixa de entrada (e pasta de spam) para continuar.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="text-sm text-muted-foreground">
-            Didn't receive the email?
+            Não recebeu o e-mail?
         </p>
         <Button onClick={handleResend} disabled={isSending}>
             {isSending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Resend Verification Email
+            Reenviar e-mail de verificação
         </Button>
         <div className="mt-4">
             <Link href="/login" className="text-sm text-primary hover:underline">
-                Back to Login
+                Voltar para o Login
             </Link>
         </div>
       </CardContent>

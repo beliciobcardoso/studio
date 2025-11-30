@@ -19,7 +19,7 @@ export function SocialButtons() {
     } catch (error: any) {
       toast({
         variant: "destructive",
-        title: "Login Failed",
+        title: "Falha no Login",
         description: error.message,
       });
     }

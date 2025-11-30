@@ -19,8 +19,8 @@ export default function RegisterPage() {
         <div className="flex justify-center mb-4">
           <AuthFlowLogo className="h-10 w-10 text-primary" />
         </div>
-        <CardTitle>Create an account</CardTitle>
-        <CardDescription>Enter your email below to create your account</CardDescription>
+        <CardTitle>Crie uma conta</CardTitle>
+        <CardDescription>Digite seu e-mail abaixo para criar sua conta</CardDescription>
       </CardHeader>
       <CardContent>
         <RegisterForm />
@@ -29,12 +29,12 @@ export default function RegisterPage() {
       </CardContent>
       <CardFooter>
         <div className="text-sm text-muted-foreground">
-          Already have an account?{" "}
+          Já tem uma conta?{" "}
           <Link
             href="/login"
             className="text-primary hover:underline"
           >
-            Sign in
+            Faça login
           </Link>
         </div>
       </CardFooter>

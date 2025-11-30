@@ -21,7 +21,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
 const formSchema = z.object({
-  email: z.string().email({ message: "Please enter a valid email." }),
+  email: z.string().email({ message: "Por favor, insira um e-mail válido." }),
 });
 
 export function ForgotPasswordForm() {
@@ -40,15 +40,15 @@ export function ForgotPasswordForm() {
     try {
       await sendPasswordResetEmail(auth, values.email);
       toast({
-        title: "Password Reset Email Sent",
-        description: "If an account with that email exists, we've sent a link to reset your password.",
+        title: "E-mail de redefinição de senha enviado",
+        description: "Se existir uma conta com esse e-mail, enviamos um link para redefinir sua senha.",
       });
       form.reset();
     } catch (error: any) {
       toast({
         variant: "destructive",
-        title: "Error",
-        description: "There was a problem sending the reset email. Please try again.",
+        title: "Erro",
+        description: "Houve um problema ao enviar o e-mail de redefinição. Por favor, tente novamente.",
       });
     } finally {
       setIsLoading(false);
@@ -65,7 +65,7 @@ export function ForgotPasswordForm() {
             <FormItem>
               <FormLabel>Email</FormLabel>
               <FormControl>
-                <Input placeholder="name@example.com" {...field} />
+                <Input placeholder="nome@exemplo.com" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -73,7 +73,7 @@ export function ForgotPasswordForm() {
         />
         <Button type="submit" className="w-full" disabled={isLoading}>
           {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-          Send Reset Link
+          Enviar Link de Redefinição
         </Button>
       </form>
     </Form>

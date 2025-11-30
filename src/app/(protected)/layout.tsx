@@ -82,7 +82,7 @@ export default function ProtectedLayout({ children }: { children: ReactNode }) {
               <Link href="/dashboard" passHref>
                 <SidebarMenuButton isActive={pathname === "/dashboard"}>
                   <LayoutDashboard />
-                  <span>Dashboard</span>
+                  <span>Painel</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
@@ -90,7 +90,7 @@ export default function ProtectedLayout({ children }: { children: ReactNode }) {
               <Link href="/profile" passHref>
                 <SidebarMenuButton isActive={pathname === "/profile"}>
                   <UserCircle />
-                  <span>Profile</span>
+                  <span>Perfil</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
