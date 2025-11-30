@@ -17,21 +17,29 @@ export function SocialButtons() {
 
   useEffect(() => {
     const checkRedirect = async () => {
+      setIsLoading('redirect');
       try {
         const result = await getRedirectResult(auth);
         if (result) {
-          // This will trigger the useAuth hook to redirect to dashboard
+          // O hook useAuth irá detectar o usuário logado e redirecionar para o dashboard
+          // Não é necessário redirecionar manualmente aqui.
         }
       } catch (error: any) {
+        let description = "Não foi possível fazer login com o provedor social. Por favor, tente novamente.";
+        if (error.code === 'auth/account-exists-with-different-credential') {
+          description = "Já existe uma conta com este e-mail, mas com um método de login diferente.";
+        }
         toast({
           variant: "destructive",
           title: "Falha no Login",
-          description: "Não foi possível fazer login com o provedor social. Por favor, tente novamente.",
+          description: description,
         });
+      } finally {
+        setIsLoading(null);
       }
     };
     checkRedirect();
-  }, [router, toast]);
+  }, [toast]);
 
 
   const handleSocialLogin = async (provider: 'google' | 'github') => {
